@@ -4,27 +4,14 @@ This guide covers local setup for the React Native Expo boilerplate.
 
 ## Prerequisites
 
-| Tool           | Version               | Notes                                        |
-| -------------- | --------------------- | -------------------------------------------- |
-| Node.js        | 24.x (`.nvmrc`)       | Required by `engines` in `package.json`      |
-| Yarn           | 1.22.22 Classic       | Locked by `packageManager` in `package.json` |
-| CocoaPods      | Tested with 1.16.2    | Required for iOS native builds               |
-| Xcode          | Latest stable         | Required for iOS on macOS                    |
-| Android Studio | Latest stable         | Required for Android                         |
-| Java           | 17                    | Required for Android native builds           |
+The project runs with Expo. Daily development needs only:
 
-### iOS Development
+| Tool    | Version         | Notes                                        |
+| ------- | --------------- | -------------------------------------------- |
+| Node.js | 24.x (`.nvmrc`) | Required by `engines` in `package.json`      |
+| Yarn    | 1.22.22 Classic | Locked by `packageManager` in `package.json` |
 
-- Install Xcode and Xcode Command Line Tools: `xcode-select --install`.
-- Install CocoaPods, for example with `brew install cocoapods`.
-- The `ios/` directory is generated and ignored by Git. `yarn ios` creates it and installs the pods.
-
-### Android Development
-
-- Install Android Studio, Android SDK, and an emulator or connect a physical device.
-- Configure Android environment variables such as `ANDROID_HOME`.
-- Use Java 17 for native Android builds.
-- The `android/` directory is generated and ignored by Git. `yarn android` creates it.
+To run the app, use an iOS simulator (Xcode, macOS only), an Android emulator (Android Studio), a physical device with Expo Go, or a web browser.
 
 ## Installation
 
@@ -39,7 +26,7 @@ cp .default.env .env
 
 `corepack enable` provides the Yarn version from `packageManager`. If you have a global Yarn 2 or newer and do not use Corepack, run `bash ./scripts/setup-yarn.sh` before `yarn install`.
 
-`yarn install` also runs `husky` (through the `prepare` script), which installs the pre-commit hook from `.husky/pre-commit`. The hook runs `yarn prettier`, `yarn lint`, and `yarn tsc` before every commit.
+`yarn install` also runs `husky` (through the `prepare` script), which installs the pre-commit hook from `.husky/pre-commit`. The hook runs `yarn format`, `yarn lint`, and `yarn typecheck` before every commit.
 
 ## Environment Variables
 
@@ -56,47 +43,61 @@ Variables with the `EXPO_PUBLIC_` prefix are embedded in the app bundle, so neve
 Start the Expo development server:
 
 ```bash
-yarn start
+npx expo start
 ```
 
-The Expo menu can launch iOS (`i`), Android (`a`), web (`w`), or a compatible client through the QR code.
+In the Expo menu press `i` for the iOS simulator, `a` for the Android emulator, or `w` for web. On a physical device, scan the QR code with Expo Go.
 
-Native and web commands:
+The project uses Expo SDK 58. Expo CLI installs a matching Expo Go on simulators and emulators. Expo Go from the app stores supports only recent SDK versions, so keep the SDK up to date with `npx expo install expo@latest --fix`.
+
+Xcode 27 replaces the Simulator app with Device Hub. Expo SDK 54 cannot find it, so do not downgrade the SDK when using Xcode 27.
+
+## Native Builds (Optional)
+
+Native builds are needed only when the project uses native code that Expo Go does not include, or to verify a release-like build.
+
+| Tool           | Version            | Needed for |
+| -------------- | ------------------ | ---------- |
+| Xcode          | Latest stable      | iOS        |
+| CocoaPods      | Tested with 1.16.2 | iOS        |
+| Android Studio | Latest stable      | Android    |
+| Java           | 17                 | Android    |
 
 ```bash
 yarn ios
 yarn android
-yarn web
 ```
+
+These commands generate the `ios/` and `android/` directories, which Git ignores. Install CocoaPods with, for example, `brew install cocoapods`. For Android, configure `ANDROID_HOME`.
 
 ## Development Commands
 
 ```bash
 yarn lint
 yarn lint --fix
-yarn prettier
-yarn prettier:check
-yarn tsc --noEmit
+yarn format
+yarn format:check
+yarn typecheck
 yarn test
 yarn test --watchAll=false
 yarn test --coverage
 ```
 
-`yarn prettier` rewrites files in place. The repository has no tests yet, so `yarn test` reports that no tests were found.
+`yarn format` rewrites files in place. The repository has no tests yet, so `yarn test` reports that no tests were found.
 
 ## Troubleshooting
 
 ### Cannot Find Module
 
-Run `yarn install` and restart Metro with `yarn start --clear`.
+Run `yarn install` and restart Metro with `npx expo start --clear`.
 
 ### Environment Variable Is Undefined
 
 1. Confirm the variable exists in `.env`.
 2. Confirm public runtime variables use the `EXPO_PUBLIC_` prefix.
-3. Restart Metro with `yarn start --clear`.
+3. Restart Metro with `npx expo start --clear`.
 
-### iOS Build Fails
+### iOS Native Build Fails
 
 Regenerate the native project. This discards any manual changes in `ios/`.
 
@@ -105,7 +106,7 @@ npx expo prebuild --platform ios --clean
 yarn ios
 ```
 
-### Android Build Fails
+### Android Native Build Fails
 
 Regenerate the native project. This discards any manual changes in `android/`.
 

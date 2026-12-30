@@ -1,4 +1,4 @@
 
-yarn prettier
+yarn format
 yarn lint
-yarn tsc
+yarn typecheck

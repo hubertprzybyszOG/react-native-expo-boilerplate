@@ -104,9 +104,9 @@ Theme tokens live in `src/theme` and are consumed through React Native Paper. Th
 
 The pre-commit hook runs:
 
-1. `yarn prettier`
+1. `yarn format`
 2. `yarn lint`
-3. `yarn tsc`
+3. `yarn typecheck`
 
 Pull request CI runs lint, the Prettier check, and the TypeScript check. Jest is configured with the `jest-expo` preset but is not part of CI; add it once the project has tests.
 
