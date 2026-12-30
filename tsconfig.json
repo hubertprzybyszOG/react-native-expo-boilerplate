@@ -4,6 +4,9 @@
     "strict": true,
     "target": "ES2017",
     "module": "ESNext",
+    "types": [
+      "jest"
+    ],
     "paths": {
       "@/*": [
         "./src/*"

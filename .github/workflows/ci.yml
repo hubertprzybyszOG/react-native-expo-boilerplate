@@ -28,3 +28,6 @@ jobs:
 
       - name: Run TS compiler
         run: yarn typecheck
+
+      - name: Run tests
+        run: yarn test --watchAll=false --ci
