@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: 'yarn'
@@ -24,7 +24,7 @@ jobs:
         run: yarn lint
 
       - name: Run prettier
-        run: yarn prettier:check
+        run: yarn format:check
 
       - name: Run TS compiler
-        run: yarn tsc --noEmit
+        run: yarn typecheck

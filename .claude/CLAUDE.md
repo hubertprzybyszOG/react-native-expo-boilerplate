@@ -8,17 +8,15 @@ React Native boilerplate: Expo, Expo Router, Redux Toolkit with RTK Query, React
 ## Commands
 
 ```bash
-yarn start
-yarn ios
-yarn android
-yarn tsc --noEmit
+npx expo start         # main way to run the app
+yarn typecheck
 yarn lint
-yarn prettier:check
-yarn prettier          # rewrites files
+yarn format:check
+yarn format            # rewrites files
 yarn test --watchAll=false
 ```
 
-Run `yarn tsc --noEmit`, `yarn lint` and `yarn prettier:check` after code changes.
+Run `yarn typecheck`, `yarn lint` and `yarn format:check` after code changes.
 
 ## How To Work
 
