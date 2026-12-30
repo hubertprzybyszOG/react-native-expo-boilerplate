@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { appActions } from '@/modules/app/actions';
+import { THEME_MODE } from '@/modules/app/constants';
 import { appSelectors } from '@/modules/app/selectors';
-import { store, useAppSelector } from '@/modules/app/store';
+import { store, useAppDispatch, useAppSelector } from '@/modules/app/store';
 import { darkTheme, lightTheme } from '@/theme';
 import { Stack } from 'expo-router';
 import { PaperProvider } from 'react-native-paper';
@@ -15,7 +17,13 @@ const Root = () => {
 };
 
 const AppWithStore = () => {
-  const isDarkMode = useAppSelector(appSelectors.getThemeMode) === 'dark';
+  const dispatch = useAppDispatch();
+  const isDarkMode =
+    useAppSelector(appSelectors.getThemeMode) === THEME_MODE.dark;
+
+  useEffect(() => {
+    dispatch(appActions.restoreThemeMode());
+  }, [dispatch]);
 
   return (
     <PaperProvider theme={isDarkMode ? darkTheme : lightTheme}>

@@ -1,8 +1,9 @@
+import { THEME_MODE } from '@/modules/app/constants';
 import { AppState } from '@/modules/app/slice.types';
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 const initialState: AppState = {
-  themeMode: 'light',
+  themeMode: THEME_MODE.light,
 };
 
 export const APP_REDUCER_NAME = 'app';

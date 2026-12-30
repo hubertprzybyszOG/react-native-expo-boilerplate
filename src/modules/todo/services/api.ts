@@ -1,6 +1,6 @@
 import { baseApi } from '@/modules/app/services/api';
 import { Todo } from '@/modules/todo/models/Todo';
-import { toTodoRequestDto } from '@/modules/todo/services/api.requests.mappers';
+import { toTodoRequestDto } from '@/modules/todo/services/api.requests.mapper';
 import {
   toTodo,
   toTodoList,

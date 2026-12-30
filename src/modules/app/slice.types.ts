@@ -1,3 +1,5 @@
+import type { ThemeMode } from '@/modules/app/constants';
+
 export interface AppState {
-  themeMode: 'light' | 'dark';
+  themeMode: ThemeMode;
 }
